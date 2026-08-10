@@ -1,5 +1,8 @@
 == Changelog ==
 
+= 4.5.2 =
+* IMPROVEMENT (Jump Links Block): Implemented recursive block scanning. The plugin now identifies headings nested inside layout blocks (Groups, Columns, Kadence Rows) to generate your jump links list.
+
 = 4.5.1 =
 * DEV: Tested Up To WordPress 7.0.
 * FIX: Replaced dynamic string concatenation and added missing translators to meet internationalization (i18n) compliance standards 
