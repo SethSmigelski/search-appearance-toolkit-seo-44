@@ -114,14 +114,10 @@ function seo44_register_blocks() {
          * (Only for the main plugin's block)
          */
         function seo44_jump_links_localize_script() {
-            // The script handle is generated from your block.json 'name' (seo44/jump-links)
-            // It becomes 'seo44-jump-links-view-script'
             $handle = 'seo44-jump-links-view-script';
 
-            // Only localize if the script is actually enqueued
             if ( wp_script_is( $handle, 'enqueued' ) ) {                
                 wp_localize_script( $handle, 'seo44JumpLinksL10n', [
-                    // ShowMore text localization
                     'showMore' => __( 'Show More', 'search-appearance-toolkit-seo-44' ),
                     'showLess' => __( 'Show Less', 'search-appearance-toolkit-seo-44' ),
                 ] );
@@ -129,9 +125,34 @@ function seo44_register_blocks() {
         }
         // 2. Add the action for the function
         add_action( 'wp_enqueue_scripts', 'seo44_jump_links_localize_script', 20 );
+
+        // 3. Prevent the CSS from loading globally
+        add_action( 'wp_enqueue_scripts', 'seo44_dequeue_global_block_styles', 99 );
+
+        // 4. Re-enqueue the CSS only when the block is rendered
+        add_filter( 'render_block', 'seo44_enqueue_styles_on_render', 10, 2 );
     }
 }
 add_action('init', 'seo44_register_blocks');
+
+/**
+ * Prevent the Jump Links CSS from loading globally on every page.
+ */
+function seo44_dequeue_global_block_styles() {
+    if ( ! is_admin() ) {
+        wp_dequeue_style( 'seo44-jump-links-style' );
+    }
+}
+
+/**
+ * Re-enqueue the CSS *only* when the block is actually rendered.
+ */
+function seo44_enqueue_styles_on_render( $block_content, $block ) {
+    if ( isset( $block['blockName'] ) && $block['blockName'] === 'seo44/jump-links' ) {
+        wp_enqueue_style( 'seo44-jump-links-style' );
+    }
+    return $block_content;
+}
 
 /**
  * Template tag to get the SEO 44 meta tags as a string.
