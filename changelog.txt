@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 4.5.3 =
+* PERFORMANCE (Jump Links Block): Block styles are now conditionally loaded only when the Jump Links block is present.
+* IMPROVEMENT (Jump Links Block): Implemented late-enqueue logic for block assets. Global inline CSS has been replaced with a conditionally loaded external stylesheet, improving browser caching and reducing page weight on pages not using the Jump Links Block.
+* DEV: Tested Up To WordPress 7.1.
+
 = 4.5.2 =
 * IMPROVEMENT (Jump Links Block): Implemented recursive block scanning. The plugin now identifies headings nested inside layout blocks (Groups, Columns, Kadence Rows) to generate your jump links list.
 
