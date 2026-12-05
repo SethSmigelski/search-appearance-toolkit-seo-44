@@ -589,6 +589,9 @@ If you like this plugin, you might also enjoy these WordPress tools:
 
 ## Changelog
 
+### 4.5.4
+* **IMPROVEMENT:** Added handling for multiple founders within Organization Schema.
+
 ### 4.5.3 
 * **PERFORMANCE** (Jump Links Block): Block styles are now conditionally loaded only when the Jump Links block is present.
 * **IMPROVEMENT** (Jump Links Block): Implemented late-enqueue logic for block assets. Global inline CSS has been replaced with a conditionally loaded external stylesheet, improving browser caching and reducing page weight on pages not using the Jump Links Block.
