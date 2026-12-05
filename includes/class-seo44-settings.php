@@ -120,11 +120,14 @@ class SEO44_Settings {
 		);
 		add_settings_field(
 		    'org_founder', 
-		    __('Founder Name', 'search-appearance-toolkit-seo-44'), 
-		    [$this, 'render_text_field'], 
+		    __( 'Founder(s)', 'search-appearance-toolkit-seo-44' ), 
+		    [ $this, 'render_text_field' ], 
 		    'seo-44_schema', 
 		    'seo44_organization_schema_section', 
-		    ['id' => 'org_founder', 'desc' => __('The name of the person who founded the organization.', 'search-appearance-toolkit-seo-44')]
+		    [
+		        'id'   => 'org_founder', 
+		        'desc' => __( 'The name of the person(s) who founded the organization. Separate multiple founders with a comma (e.g., Jane Doe, John Smith).', 'search-appearance-toolkit-seo-44' )
+		    ]
 		);
 		
 		add_settings_field(
