@@ -2,8 +2,8 @@
 Contributors: sethsm
 Tags: seo, on-page seo, schema, structured data, xml sitemaps
 Requires at least: 6.3
-Tested up to: 7.1
-Stable tag: 4.5.3
+Tested up to: 7.1.5
+Stable tag: 4.5.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -328,6 +328,9 @@ If you like this plugin, you might also enjoy these WordPress tools:
 * **[Under The Weather](https://wordpress.org/plugins/under-the-weather/)** - A lightweight and customizable weather widget, powered by the OpenWeather API, that caches and presents weather data with multiple style options.
 
 == Changelog ==
+
+= 4.5.4 =
+* IMPROVEMENT: Added handling for multiple founders within Organization Schema.
 
 = 4.5.3 =
 * PERFORMANCE (Jump Links Block): Block styles are now conditionally loaded only when the Jump Links block is present.
