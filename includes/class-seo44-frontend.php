@@ -724,12 +724,24 @@ class SEO44_Frontend {
             ];
         }
         // 6. Founder
-        $founder = seo44_get_option('org_founder');
-        if ($founder) {
-            $schema['founder'] = [
-                '@type' => 'Person',
-                'name'  => $founder
-            ];
+        $founder_raw = seo44_get_option('org_founder');
+        if ( ! empty( $founder_raw ) && is_string( $founder_raw ) ) {
+            // Split by comma, trim whitespace, and remove empty values
+            $founders = array_values( array_filter( array_map( 'trim', explode( ',', $founder_raw ) ) ) );
+
+            if ( count( $founders ) === 1 ) {
+                $schema['founder'] = [
+                    '@type' => 'Person',
+                    'name'  => wp_strip_all_tags( $founders[0] ),
+                ];
+            } elseif ( count( $founders ) > 1 ) {
+                $schema['founder'] = array_map( function( $name ) {
+                    return [
+                        '@type' => 'Person',
+                        'name'  => wp_strip_all_tags( $name ),
+                    ];
+                }, $founders );
+            }
         }
     
         // 7. Founding Date
