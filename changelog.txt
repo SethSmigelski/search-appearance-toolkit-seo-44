@@ -1,7 +1,10 @@
 == Changelog ==
 
+= 4.5.5 =
+* ADDED: Automatically append the XML sitemap index URL (`Sitemap: .../sitemap.xml`) to the virtual `robots.txt` file when XML sitemaps are enabled and the site is public.
+
 = 4.5.4 =
-* IMPROVEMENT: Added handling for multiple founders within Organization Schema.
+* IMPROVEMENT: Organization Schema now supports multiple founders (comma-separated) by outputting an array of `Person` entities instead of a single combined string.
 
 = 4.5.3 =
 * PERFORMANCE (Jump Links Block): Block styles are now conditionally loaded only when the Jump Links block is present.
