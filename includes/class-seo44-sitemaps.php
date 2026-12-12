@@ -2,8 +2,8 @@
 
 if (!defined('ABSPATH')) { exit; } 
 
-// v4.5
-// Improved support for servers with Persistent Object Caching (Memcached/Redis).
+// v4.4.5
+// Added: Automatically append the XML sitemap index URL (`Sitemap: .../sitemap.xml`) to the virtual `robots.txt` file when XML sitemaps are enabled and the site is public.
 
 class SEO44_Sitemaps {
 
@@ -16,10 +16,11 @@ class SEO44_Sitemaps {
     /**
      * Constructor. Hooks into WordPress.
      */
-    public function __construct() {
+     public function __construct() {
         if (seo44_get_option('enable_sitemaps')) {
             add_filter('wp_sitemaps_enabled', '__return_false');
             add_filter('wp_sitemaps_redirect_sitemap_xml', '__return_false');
+            add_filter('robots_txt', [$this, 'add_sitemap_to_robots_txt'], 10, 2);
             add_action('init', [$this, 'init_hooks']);
             add_action('save_post', [$this, 'clear_sitemap_cache']);
             add_action('edited_term', [$this, 'clear_sitemap_cache']);
@@ -79,6 +80,30 @@ class SEO44_Sitemaps {
             wp_remote_get("https://www.google.com/ping?sitemap=" . $sitemap_url);
             wp_remote_get("https://www.bing.com/ping?sitemap=" . $sitemap_url);
         }
+    }
+
+    /**
+     * Appends the XML sitemap index URL to WordPress's virtual robots.txt output.
+     *
+     * @param string $output The existing robots.txt content.
+     * @param bool   $public Whether the site is marked as public (Discourage search engines unchecked).
+     * @return string Modified robots.txt content.
+     */
+    public function add_sitemap_to_robots_txt($output, $public) {
+        // Respect WordPress's "Discourage search engines from indexing this site" setting
+        if (!$public) {
+            return $output;
+        }
+
+        $sitemap_url = home_url('/sitemap.xml');
+        $directive   = 'Sitemap: ' . esc_url_raw($sitemap_url);
+
+        // Avoid duplicating the directive if another snippet or filter already added it
+        if (strpos($output, $directive) === false) {
+            $output = trim($output) . "\n\n" . $directive . "\n";
+        }
+
+        return $output;
     }
 
     /**
