@@ -2,8 +2,8 @@
 Contributors: sethsm
 Tags: seo, on-page seo, schema, structured data, xml sitemaps
 Requires at least: 6.3
-Tested up to: 7.1.5
-Stable tag: 4.5.4
+Tested up to: 7.2
+Stable tag: 4.5.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -328,9 +328,11 @@ If you like this plugin, you might also enjoy these WordPress tools:
 * **[Under The Weather](https://wordpress.org/plugins/under-the-weather/)** - A lightweight and customizable weather widget, powered by the OpenWeather API, that caches and presents weather data with multiple style options.
 
 == Changelog ==
+= 4.5.5 =
+* ADDED: Automatically append the XML sitemap index URL (`Sitemap: .../sitemap.xml`) to the virtual `robots.txt` file when XML sitemaps are enabled and the site is public.
 
 = 4.5.4 =
-* IMPROVEMENT: Added handling for multiple founders within Organization Schema.
+* IMPROVEMENT: Organization Schema now supports multiple founders (comma-separated) by outputting an array of `Person` entities instead of a single combined string.
 
 = 4.5.3 =
 * PERFORMANCE (Jump Links Block): Block styles are now conditionally loaded only when the Jump Links block is present.
